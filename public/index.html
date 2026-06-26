@@ -1,0 +1,2931 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>真心話大冒險 🎲</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFF9F0;
+      --card: #FFFFFF;
+      --blue: #7EC8E3;
+      --blue-light: #D4F0FB;
+      --yellow: #FFD166;
+      --yellow-light: #FFF3CD;
+      --green: #06D6A0;
+      --green-light: #D4F7EE;
+      --pink: #FF6B9D;
+      --pink-light: #FFD4E5;
+      --purple: #9B72CF;
+      --purple-light: #E8D4F7;
+      --orange: #FF9F43;
+      --orange-light: #FFE8CC;
+      --coral: #FF7675;
+      --mint: #55EFC4;
+      --text: #3D3D3D;
+      --text-light: #888;
+      --shadow: 0 6px 24px rgba(0,0,0,0.10);
+      --shadow-sm: 0 2px 10px rgba(0,0,0,0.08);
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background Floating Decorations ── */
+    .bg-dec {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .dec-item {
+      position: absolute;
+      font-size: 1.6rem;
+      opacity: 0.18;
+      animation: floatDec linear infinite;
+    }
+    @keyframes floatDec {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.18; }
+      90%  { opacity: 0.18; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── Screens ── */
+    .screen {
+      display: none;
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: 20px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+    /* ── Typography ── */
+    h1.logo {
+      font-size: 2.6rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      animation: bounce 1.2s ease infinite alternate;
+      margin-bottom: 8px;
+    }
+    @keyframes bounce {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-12px); }
+    }
+
+    .subtitle {
+      color: var(--text-light);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+    h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover  { transform: translateY(-2px); }
+    .btn:active { transform: translateY(1px); box-shadow: none !important; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(155,114,207,0.4);
+      width: 100%;
+      font-size: 1.1rem;
+      padding: 16px;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--purple);
+      border: 2px solid var(--purple);
+      width: 100%;
+      font-size: 1.1rem;
+      padding: 14px;
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, var(--blue), #4a9fc8);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(126,200,227,0.4);
+    }
+    .btn-orange {
+      background: linear-gradient(135deg, var(--orange), var(--coral));
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(255,159,67,0.4);
+    }
+    .btn-green {
+      background: linear-gradient(135deg, var(--green), #00b894);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(6,214,160,0.4);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.7);
+      color: var(--text);
+      border: 2px solid rgba(0,0,0,0.08);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .btn-sm { padding: 8px 18px; font-size: 0.9rem; }
+    .btn-lg { padding: 18px 36px; font-size: 1.2rem; }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      width: 100%;
+    }
+
+    /* ── Input ── */
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #E8E8E8;
+      border-radius: var(--radius-sm);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #FAFAFA;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--purple); background: #fff; }
+    textarea { resize: none; height: 120px; }
+
+    /* ── Room Code Display ── */
+    .room-code-display {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--purple-light);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .room-code-display .code {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: var(--purple);
+      flex: 1;
+      text-align: center;
+    }
+    .copy-btn {
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .copy-btn:hover { background: #7a56b0; }
+
+    /* ── Avatar Grid ── */
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .avatar-option {
+      font-size: 1.8rem;
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 14px;
+      cursor: pointer;
+      border: 3px solid transparent;
+      background: #F5F5F5;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .avatar-option:hover { transform: scale(1.15); background: #eee; }
+    .avatar-option.selected {
+      border-color: var(--purple);
+      background: var(--purple-light);
+      transform: scale(1.2);
+    }
+
+    /* ── Player List ── */
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    .player-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #F9F7FF;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+    }
+    .player-item .av { font-size: 1.8rem; }
+    .player-item .name { font-weight: 700; flex: 1; }
+    .player-item .host-badge {
+      background: var(--yellow);
+      color: #a07000;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* ── Mode Toggle ── */
+    .mode-toggle {
+      display: flex;
+      background: #F0F0F0;
+      border-radius: 50px;
+      padding: 4px;
+      gap: 4px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-light);
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--purple);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ── Spinner Screen ── */
+    #canvas-wrap {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      margin: 10px auto;
+    }
+    #spinner-canvas { border-radius: 50%; }
+    #spin-center-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      border: 4px solid #fff;
+      font-size: 0.9rem;
+      font-weight: 900;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(155,114,207,0.5);
+      transition: transform 0.15s;
+    }
+    #spin-center-btn:hover { transform: translate(-50%, -50%) scale(1.1); }
+    #spin-center-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: translate(-50%, -50%) scale(1); }
+    .spinner-needle {
+      position: absolute;
+      top: -8px; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 28px solid var(--pink);
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+      z-index: 2;
+    }
+
+    /* ── Selected Player Reveal ── */
+    .selected-reveal {
+      text-align: center;
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      0%   { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .selected-reveal .big-av { font-size: 5rem; display: block; margin-bottom: 8px; }
+    .selected-reveal .sel-name { font-size: 1.6rem; font-weight: 900; color: var(--purple); }
+    .selected-reveal .sel-label { color: var(--text-light); font-size: 1rem; margin-top: 4px; }
+
+    /* ── Type Choice Buttons ── */
+    .type-choice-wrap {
+      display: flex;
+      gap: 16px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .type-choice-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 28px 16px;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 800;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .type-choice-btn:hover { transform: translateY(-4px); }
+    .type-choice-btn .icon { font-size: 2.8rem; }
+    .type-choice-btn.truth {
+      background: linear-gradient(135deg, var(--blue-light), #b8e0f0);
+      color: #1a6080;
+      box-shadow: 0 4px 16px rgba(126,200,227,0.3);
+    }
+    .type-choice-btn.dare {
+      background: linear-gradient(135deg, var(--orange-light), #ffd4a0);
+      color: #8a4000;
+      box-shadow: 0 4px 16px rgba(255,159,67,0.3);
+    }
+
+    /* ── Question Card ── */
+    .question-card {
+      width: 100%;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .question-card.truth {
+      background: linear-gradient(135deg, #E8F6FB, #C8EAF7);
+      border-left: 6px solid var(--blue);
+    }
+    .question-card.dare {
+      background: linear-gradient(135deg, #FFF0E0, #FFD4A0);
+      border-left: 6px solid var(--orange);
+    }
+    .question-card .type-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .question-card.truth .type-label { background: var(--blue); color: #fff; }
+    .question-card.dare .type-label  { background: var(--orange); color: #fff; }
+    .question-card .q-text { font-size: 1.2rem; font-weight: 700; line-height: 1.6; }
+
+    /* ── Card Flip for Auto Reveal ── */
+    .flip-container {
+      perspective: 900px;
+      width: 100%;
+      height: 220px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .flip-inner.flipped { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .flip-front {
+      background: linear-gradient(135deg, var(--purple-light), var(--pink-light));
+      font-size: 4rem;
+      box-shadow: var(--shadow);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      flex-direction: column;
+      padding: 24px;
+      gap: 10px;
+    }
+
+    /* ── Voting ── */
+    .vote-btns {
+      display: flex;
+      gap: 14px;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .vote-btn {
+      flex: 1;
+      padding: 18px;
+      border: 3px solid transparent;
+      border-radius: var(--radius);
+      background: #F5F5F5;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .vote-btn .v-icon { font-size: 2rem; }
+    .vote-btn:hover:not(:disabled) { transform: translateY(-3px); }
+    .vote-btn.believe { background: #E8FBF2; border-color: var(--green); color: #006644; }
+    .vote-btn.doubt   { background: #FFF5E8; border-color: var(--orange); color: #885500; }
+    .vote-btn.selected-vote { opacity: 0.7; cursor: not-allowed; transform: none !important; }
+
+    /* ── Voter Status Grid ── */
+    .voter-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .voter-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #F5F5F5;
+      border-radius: 50px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.3s;
+    }
+    .voter-chip .v-av { font-size: 1.3rem; }
+    .voter-chip.voted { background: var(--green-light); }
+    .voter-chip.voted .tick { color: var(--green); }
+
+    /* ── Results ── */
+    .result-bar-wrap {
+      width: 100%;
+      background: #EAEAEA;
+      border-radius: 50px;
+      height: 18px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .result-bar {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--green), var(--mint));
+      transition: width 1s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .result-stat {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+    .verdict {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin: 16px 0;
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.4s both;
+    }
+    .vote-detail-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .vote-detail-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .vote-detail-chip.believe { background: var(--green-light); color: #006644; }
+    .vote-detail-chip.doubt   { background: var(--orange-light); color: #884400; }
+
+    /* ── Answer Display ── */
+    .answer-box {
+      background: #F9F7FF;
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-top: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.6;
+      border-left: 4px solid var(--purple);
+    }
+
+    /* ── History Panel ── */
+    #history-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      display: flex;
+      justify-content: flex-end;
+    }
+    #history-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    #history-drawer {
+      position: relative;
+      width: 320px;
+      max-width: 90vw;
+      height: 100%;
+      background: var(--bg);
+      box-shadow: -4px 0 30px rgba(0,0,0,0.15);
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      overflow-y: auto;
+      padding: 24px 18px;
+      pointer-events: auto;
+    }
+    #history-panel.open #history-backdrop { opacity: 1; pointer-events: auto; }
+    #history-panel.open #history-drawer { transform: translateX(0); }
+    .hist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .hist-close {
+      background: #F0F0F0;
+      border: none;
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .hist-entry {
+      background: #fff;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hist-entry .he-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hist-entry .he-av  { font-size: 1.5rem; }
+    .hist-entry .he-name { font-weight: 800; font-size: 0.95rem; }
+    .hist-entry .he-type {
+      margin-left: auto;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+    .he-type.truth { background: var(--blue-light); color: #1a6080; }
+    .he-type.dare  { background: var(--orange-light); color: #884400; }
+    .hist-entry .he-q   { font-size: 0.85rem; color: var(--text-light); margin-bottom: 6px; }
+    .hist-entry .he-a   { font-size: 0.9rem; font-weight: 600; }
+    .hist-entry .he-votes { margin-top: 6px; font-size: 0.8rem; color: var(--text-light); font-weight: 700; }
+
+    /* ── History Floating Button ── */
+    #hist-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      z-index: 50;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(155,114,207,0.4);
+      display: none;
+      gap: 6px;
+      align-items: center;
+    }
+    #hist-fab.visible { display: flex; }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #333;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 200;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── Waiting State ── */
+    .waiting-msg {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-light);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .waiting-msg .w-dots::after {
+      content: '...';
+      animation: dots 1.4s steps(3, end) infinite;
+    }
+    @keyframes dots {
+      0%, 20%  { content: '.'; }
+      40%      { content: '..'; }
+      60%,100% { content: '...'; }
+    }
+
+    /* ── Section spacing ── */
+    .mt8  { margin-top: 8px; }
+    .mt12 { margin-top: 12px; }
+    .mt16 { margin-top: 16px; }
+    .mt24 { margin-top: 24px; }
+    .mb12 { margin-bottom: 12px; }
+    .w100 { width: 100%; }
+    .text-center { text-align: center; }
+    .gap8 { gap: 8px; }
+
+    /* ── Label ── */
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 100%;
+      border: none;
+      border-top: 2px dashed #EEE;
+      margin: 16px 0;
+    }
+
+    /* ── Pulse animation for spinning label ── */
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .spinning-label { animation: pulse 1s ease infinite; color: var(--purple); font-weight: 800; }
+
+    /* ── Screen-specific top spacing ── */
+    #screen-home { justify-content: center; padding-top: 60px; }
+    #screen-setup, #screen-lobby { padding-top: 30px; }
+    #screen-game { padding-top: 20px; }
+
+    /* Sub-view within game screen */
+    .game-view { display: none; width: 100%; flex-direction: column; align-items: center; }
+    .game-view.active { display: flex; }
+
+    /* ── Scrollable area for setup ── */
+    .scroll-area { overflow-y: auto; width: 100%; }
+
+    /* Back button */
+    .back-btn {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      cursor: pointer;
+      padding: 6px 0;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .back-btn:hover { color: var(--purple); }
+
+    /* Header row for lobby/game */
+    .screen-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    /* Pulse dot for "waiting" */
+    .pulse-dot {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1s ease infinite;
+      margin-right: 6px;
+    }
+
+    /* ── Voice Recording UI ── */
+    .answer-mode-toggle {
+      display: flex;
+      background: #F0F0F0;
+      border-radius: 50px;
+      padding: 4px;
+      gap: 4px;
+      width: 100%;
+      margin-bottom: 14px;
+    }
+    .answer-mode-toggle .mode-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-light);
+      transition: all 0.2s;
+    }
+    .answer-mode-toggle .mode-btn.active {
+      background: #fff;
+      color: var(--purple);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .voice-record-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 0;
+      width: 100%;
+    }
+    .record-timer {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--coral);
+      letter-spacing: 2px;
+      min-height: 2.5rem;
+    }
+    .record-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--pink), var(--coral));
+      font-size: 2.6rem;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(255,107,157,0.45);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .record-btn:hover { transform: scale(1.06); }
+    .record-btn.recording {
+      background: linear-gradient(135deg, var(--coral), #c0392b);
+      animation: recordPulse 1.1s ease infinite;
+    }
+    @keyframes recordPulse {
+      0%,100% { box-shadow: 0 6px 24px rgba(255,118,117,0.45); }
+      50%      { box-shadow: 0 6px 40px rgba(255,118,117,0.75), 0 0 0 14px rgba(255,118,117,0.12); }
+    }
+    .record-hint {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-align: center;
+    }
+    .voice-preview {
+      width: 100%;
+      margin-top: 4px;
+    }
+    .voice-preview audio {
+      width: 100%;
+      border-radius: 50px;
+      outline: none;
+    }
+
+    /* Listener voice card */
+    .voice-listen-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #FFF0E8, #FFE4D4);
+      border-radius: var(--radius);
+      padding: 24px;
+      width: 100%;
+      border-left: 6px solid var(--orange);
+    }
+    .voice-listen-card .listen-icon {
+      font-size: 3rem;
+      animation: pulse 1.5s ease infinite;
+    }
+    .voice-listen-card .listen-label {
+      font-weight: 800;
+      color: #884400;
+      font-size: 1rem;
+    }
+    .voice-listen-card audio {
+      width: 100%;
+      border-radius: 50px;
+    }
+
+    /* ── Leaderboard ── */
+    .lb-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 6px;
+      background: #F9F7FF;
+      font-weight: 700;
+    }
+    .lb-row.top1 { background: linear-gradient(135deg, var(--yellow-light), #FFE9A8); }
+    .lb-row .lb-rank { font-weight: 900; width: 28px; text-align: center; color: var(--purple); }
+    .lb-row .lb-av { font-size: 1.4rem; }
+    .lb-row .lb-name { flex: 1; }
+    .lb-row .lb-score { font-weight: 900; color: var(--green); }
+
+    /* ── Tag chips ── */
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 14px;
+      border-radius: 50px;
+      border: 2px solid #EEE;
+      background: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tag-chip:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--purple); }
+    .tag-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+    .tag-chip.picked { background: var(--purple-light); border-color: var(--purple); }
+    .tag-tally-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 11px; border-radius: 50px;
+      background: var(--purple-light); color: var(--purple);
+      font-size: 0.85rem; font-weight: 800;
+    }
+
+    /* ── Guess option buttons ── */
+    .opt-btn {
+      width: 100%;
+      padding: 16px;
+      border: 3px solid #EEE;
+      border-radius: var(--radius-sm);
+      background: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .opt-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--blue); }
+    .opt-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .opt-btn.picked { border-color: var(--purple); background: var(--purple-light); }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-light); }
+    .opt-btn .opt-letter {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--blue-light); color: #1a6080;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.85rem; flex-shrink: 0;
+    }
+
+    /* ── Award cards ── */
+    .award-card {
+      display: flex; align-items: center; gap: 14px;
+      background: linear-gradient(135deg, #fff, #FFF6FB);
+      border-radius: var(--radius); padding: 16px 18px; margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both;
+    }
+    .award-card .aw-icon { font-size: 2.4rem; }
+    .award-card .aw-title { font-weight: 900; font-size: 0.95rem; color: var(--purple); }
+    .award-card .aw-name { font-weight: 800; font-size: 1.1rem; }
+    .award-card .aw-desc { font-size: 0.8rem; color: var(--text-light); font-weight: 600; }
+
+    .profile-card {
+      background: #fff; border-radius: var(--radius-sm); padding: 14px;
+      margin-bottom: 10px; box-shadow: var(--shadow-sm);
+    }
+    .profile-card .pc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .profile-card .pc-av { font-size: 1.6rem; }
+    .profile-card .pc-name { font-weight: 800; flex: 1; }
+    .profile-card .pc-score { font-weight: 900; color: var(--green); }
+
+    @media (max-width: 400px) {
+      h1.logo { font-size: 2rem; }
+      #canvas-wrap { width: 290px; height: 290px; }
+      #spinner-canvas { width: 290px; height: 290px; }
+      .type-choice-btn { padding: 20px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background floating decorations -->
+<div class="bg-dec" id="bg-dec"></div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN: HOME
+══════════════════════════════════════════ -->
+<div id="screen-home" class="screen active">
+  <h1 class="logo">真心話大冒險 🎲</h1>
+  <p class="subtitle">跟朋友一起，說出你的秘密！</p>
+
+  <div style="display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px;">
+    <button class="btn btn-primary btn-lg" onclick="goSetup('create')">
+      🏠 建立房間
+    </button>
+    <button class="btn btn-secondary btn-lg" onclick="goSetup('join')">
+      🚪 加入房間
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN: SETUP (Create / Join)
+══════════════════════════════════════════ -->
+<div id="screen-setup" class="screen">
+  <button class="back-btn" onclick="showScreen('home')">← 返回</button>
+
+  <div class="card w100">
+    <h2 id="setup-title">建立新房間</h2>
+
+    <!-- Room code input (join only) -->
+    <div id="join-code-row" style="display:none;margin-bottom:16px;">
+      <div class="field-label">房間代碼</div>
+      <input id="inp-code" type="text" maxlength="4" placeholder="輸入 4 碼代碼"
+        style="text-transform:uppercase;letter-spacing:4px;font-size:1.3rem;text-align:center;">
+    </div>
+
+    <div class="field-label">你的暱稱</div>
+    <input id="inp-nick" type="text" maxlength="8" placeholder="最多 8 個字" style="margin-bottom:16px;">
+
+    <div class="field-label">選擇頭像</div>
+    <div class="avatar-grid" id="avatar-grid"></div>
+
+    <!-- Mode toggle (create only) -->
+    <div id="mode-row" style="margin-top:16px;display:block;">
+      <div class="field-label">出題模式</div>
+      <div class="mode-toggle">
+        <button class="mode-btn active" onclick="setMode('choice',this)">🎯 玩家自選</button>
+        <button class="mode-btn" onclick="setMode('random',this)">🎲 隨機出題</button>
+      </div>
+    </div>
+
+    <button class="btn btn-primary mt16" id="setup-submit-btn" onclick="submitSetup()">
+      進入大廳 🎉
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN: LOBBY
+══════════════════════════════════════════ -->
+<div id="screen-lobby" class="screen">
+  <div class="screen-header">
+    <h2 style="margin:0;">🏠 等待大廳</h2>
+    <span id="lobby-mode-badge" style="font-size:0.8rem;font-weight:800;background:var(--purple-light);color:var(--purple);padding:4px 12px;border-radius:20px;"></span>
+  </div>
+
+  <div class="card w100 mb12">
+    <div class="field-label">房間代碼</div>
+    <div class="room-code-display">
+      <span class="code" id="lobby-code">----</span>
+      <button class="copy-btn" onclick="copyCode()">📋 複製</button>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-light);font-weight:600;">把代碼分享給朋友，一起加入！</p>
+  </div>
+
+  <div class="card w100 mb12">
+    <div class="field-label"><span class="pulse-dot"></span>玩家列表 (<span id="player-count">0</span> 人)</div>
+    <div class="player-list" id="player-list"></div>
+  </div>
+
+  <div id="start-btn-wrap" style="display:none;width:100%;">
+    <button class="btn btn-primary" id="start-btn" onclick="startGame()">
+      🚀 開始遊戲
+    </button>
+    <p style="text-align:center;font-size:0.82rem;color:var(--text-light);font-weight:600;margin-top:8px;" id="start-hint"></p>
+  </div>
+  <div id="wait-start-msg" class="waiting-msg" style="display:none;">
+    等待房主開始遊戲<span class="w-dots"></span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN: GAME
+══════════════════════════════════════════ -->
+<div id="screen-game" class="screen">
+
+  <!-- ── Sub-view: Spinner ── -->
+  <div class="game-view active" id="view-spinner">
+    <h2 style="text-align:center;margin-bottom:4px;">🎡 幸運轉盤</h2>
+    <p style="color:var(--text-light);font-size:0.9rem;font-weight:600;margin-bottom:16px;text-align:center;">
+      誰會被選中？轉盤來決定！
+    </p>
+    <div id="canvas-wrap">
+      <div class="spinner-needle"></div>
+      <canvas id="spinner-canvas" width="340" height="340"></canvas>
+      <button id="spin-center-btn" onclick="requestSpin()">轉！</button>
+    </div>
+    <p id="spin-status" style="text-align:center;margin-top:10px;font-size:0.9rem;color:var(--text-light);font-weight:600;"></p>
+  </div>
+
+  <!-- ── Sub-view: Selected Result ── -->
+  <div class="game-view" id="view-selected">
+    <div class="selected-reveal" id="selected-reveal-content">
+      <span class="big-av" id="sel-av"></span>
+      <div class="sel-name" id="sel-name"></div>
+      <div class="sel-label">被選中了！🎉</div>
+    </div>
+    <div id="question-btn-wrap" style="margin-top:24px;width:100%;display:none;">
+      <button class="btn btn-primary" onclick="requestRoundPanel()">🃏 出題！</button>
+    </div>
+    <div id="wait-question-msg" class="waiting-msg" style="display:none;">
+      等待房主出題<span class="w-dots"></span>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Round Mode Panel (host picks game mode) ── -->
+  <div class="game-view" id="view-round-panel">
+    <div class="card w100 text-center mb12">
+      <span id="rp-av" style="font-size:2.5rem;display:block;margin-bottom:6px;"></span>
+      <div style="font-weight:800;font-size:1.1rem;" id="rp-name"></div>
+      <div style="color:var(--text-light);font-size:0.9rem;font-weight:600;">這一輪要玩什麼？</div>
+    </div>
+    <div id="round-mode-host" style="width:100%;display:flex;flex-direction:column;gap:12px;">
+      <button class="btn btn-primary" onclick="chooseRoundMode('classic')">🎯 真心話 / 大冒險</button>
+      <button class="btn btn-blue" onclick="chooseRoundMode('guess')">🔮 猜題大會</button>
+      <button class="btn btn-orange" onclick="chooseRoundMode('chemistry')">🤝 默契考驗</button>
+      <button class="btn btn-green" onclick="chooseRoundMode('group')">🙋 眾人投票</button>
+      <button class="btn btn-ghost" onclick="chooseRoundMode('hotseat')">🪑 熱座模式（連答 5 題）</button>
+      <p style="font-size:0.8rem;color:var(--text-light);font-weight:600;text-align:center;margin-top:4px;">
+        🔮 猜主角選擇 ·  🤝 比默契 ·  🙋 全場作答看多數 ·  🪑 主角連答 5 題
+      </p>
+    </div>
+    <div id="round-mode-wait" class="waiting-msg" style="display:none;">
+      等待房主選擇本輪玩法<span class="w-dots"></span>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Guess - Protagonist secretly picks ── -->
+  <div class="game-view" id="view-guess-pick">
+    <div class="card w100 text-center mb12">
+      <span id="gp-av" style="font-size:2.5rem;display:block;margin-bottom:6px;"></span>
+      <div style="font-weight:800;font-size:1.1rem;" id="gp-name"></div>
+      <div style="color:var(--blue);font-size:0.85rem;font-weight:800;">🔮 猜題大會</div>
+    </div>
+    <div class="question-card truth w100 mb12">
+      <div class="type-label">🔮 猜題</div>
+      <div class="q-text" id="gp-question"></div>
+    </div>
+    <div id="gp-options" style="width:100%;display:none;flex-direction:column;gap:10px;"></div>
+    <div id="gp-wait" class="waiting-msg" style="display:none;">
+      <strong id="gp-wait-name"></strong> 正在偷偷選答案<span class="w-dots"></span>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Guess - Others guess ── -->
+  <div class="game-view" id="view-guess-guess">
+    <div class="card w100 text-center mb12">
+      <span id="gg-av" style="font-size:2.2rem;display:block;"></span>
+      <div style="font-weight:800;" id="gg-name"></div>
+      <div style="color:var(--text-light);font-size:0.85rem;font-weight:600;">TA 會選哪個呢？猜猜看！</div>
+    </div>
+    <div class="question-card truth w100 mb12">
+      <div class="type-label">🔮 猜題</div>
+      <div class="q-text" id="gg-question"></div>
+    </div>
+    <div id="gg-options" style="width:100%;display:flex;flex-direction:column;gap:10px;"></div>
+    <div id="gg-self" class="waiting-msg" style="display:none;">
+      你是主角！等大家猜你的答案<span class="w-dots"></span>
+    </div>
+    <div class="card w100 mt12">
+      <div class="field-label">猜測狀況</div>
+      <div class="voter-grid" id="gg-voter-grid"></div>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Guess - Result ── -->
+  <div class="game-view" id="view-guess-result">
+    <h2 style="text-align:center;margin-bottom:4px;">🔮 猜題結果</h2>
+    <div class="card w100 mb12 text-center">
+      <span id="gr-av" style="font-size:2rem;"></span>
+      <div style="font-weight:800;" id="gr-name"></div>
+      <div class="field-label mt8">正確答案</div>
+      <div class="answer-box" id="gr-answer"></div>
+      <div class="verdict" id="gr-summary"></div>
+      <div class="field-label">大家怎麼猜</div>
+      <div class="vote-detail-grid" id="gr-detail"></div>
+    </div>
+    <div id="leaderboard-mini-guess"></div>
+    <div id="gr-host-controls"></div>
+  </div>
+
+  <!-- ── Sub-view: Chemistry - Both answer ── -->
+  <div class="game-view" id="view-chemistry">
+    <div class="card w100 text-center mb12">
+      <div style="font-size:0.85rem;font-weight:800;color:var(--orange);">🤝 默契考驗</div>
+      <div style="font-size:2rem;margin:6px 0;" id="ch-avatars"></div>
+      <div style="font-weight:800;" id="ch-names"></div>
+      <div style="color:var(--text-light);font-size:0.85rem;font-weight:600;">同題作答，答案一樣就加分！</div>
+    </div>
+    <div class="question-card dare w100 mb12">
+      <div class="type-label">🤝 默契題</div>
+      <div class="q-text" id="ch-question"></div>
+    </div>
+    <div id="ch-options" style="width:100%;display:flex;flex-direction:column;gap:10px;"></div>
+    <div id="ch-self" class="waiting-msg" style="display:none;">
+      你不在這組，看他們有沒有默契吧<span class="w-dots"></span>
+    </div>
+    <div class="card w100 mt12">
+      <div class="field-label">作答狀況</div>
+      <div class="voter-grid" id="ch-status-grid"></div>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Chemistry - Result ── -->
+  <div class="game-view" id="view-chemistry-result">
+    <h2 style="text-align:center;margin-bottom:4px;">🤝 默契結果</h2>
+    <div class="card w100 mb12 text-center">
+      <div class="question-card dare mb12"><div class="q-text" id="chr-question"></div></div>
+      <div id="chr-picks" style="display:flex;gap:12px;justify-content:center;margin-bottom:10px;"></div>
+      <div class="verdict" id="chr-verdict"></div>
+    </div>
+    <div id="leaderboard-mini-chem"></div>
+    <div id="chr-host-controls"></div>
+  </div>
+
+  <!-- ── Sub-view: Group Vote - everyone answers ── -->
+  <div class="game-view" id="view-group">
+    <div class="card w100 text-center mb12">
+      <div style="font-size:0.85rem;font-weight:800;color:var(--green);">🙋 眾人投票</div>
+      <div style="color:var(--text-light);font-size:0.85rem;font-weight:600;margin-top:4px;">全場一起作答，看看多數決！</div>
+    </div>
+    <div class="question-card w100 mb12" style="background:linear-gradient(135deg,var(--green-light),#B8F0D4);border-left:6px solid var(--green);">
+      <div class="type-label" style="background:var(--green);color:#fff;">🙋 全場題</div>
+      <div class="q-text" id="grp-question"></div>
+    </div>
+    <div id="grp-options" style="width:100%;display:flex;flex-direction:column;gap:10px;"></div>
+    <div class="card w100 mt12">
+      <div class="field-label">作答狀況</div>
+      <div class="voter-grid" id="grp-status-grid"></div>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Group Vote - result ── -->
+  <div class="game-view" id="view-group-result">
+    <h2 style="text-align:center;margin-bottom:4px;">🙋 多數決揭曉</h2>
+    <div class="card w100 mb12">
+      <div class="question-card mb12" style="background:linear-gradient(135deg,var(--green-light),#B8F0D4);border-left:6px solid var(--green);">
+        <div class="q-text" id="grpr-question"></div>
+      </div>
+      <div id="grpr-bars"></div>
+      <div class="verdict" id="grpr-verdict"></div>
+    </div>
+    <div id="leaderboard-mini-group"></div>
+    <div id="grpr-host-controls"></div>
+  </div>
+
+  <!-- ── Sub-view: Hot Seat ── -->
+  <div class="game-view" id="view-hotseat">
+    <div class="card w100 text-center mb12">
+      <div style="font-size:0.85rem;font-weight:800;color:var(--pink);">🪑 熱座模式</div>
+      <span id="hs-av" style="font-size:2.5rem;display:block;margin:6px 0;"></span>
+      <div style="font-weight:800;font-size:1.1rem;" id="hs-name"></div>
+      <div style="color:var(--text-light);font-size:0.85rem;font-weight:600;" id="hs-progress"></div>
+    </div>
+    <div class="question-card truth w100 mb12">
+      <div class="type-label">🪑 第 <span id="hs-qnum"></span> 題</div>
+      <div class="q-text" id="hs-question"></div>
+    </div>
+    <!-- For protagonist -->
+    <div id="hs-input" style="width:100%;display:none;">
+      <textarea id="hs-textarea" placeholder="快速回答..."></textarea>
+      <button class="btn btn-primary mt12 w100" onclick="submitHotseat()">下一題 ➡️</button>
+      <button class="btn btn-ghost mt8 w100 btn-sm" onclick="submitHotseatSkip()">略過這題</button>
+    </div>
+    <!-- For watchers -->
+    <div id="hs-watch" class="waiting-msg" style="display:none;">
+      <strong id="hs-watch-name"></strong> 正在熱座上回答<span class="w-dots"></span>
+    </div>
+    <!-- live answer feed -->
+    <div class="card w100 mt12" id="hs-feed-card" style="display:none;">
+      <div class="field-label">即時回答</div>
+      <div id="hs-feed"></div>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Hot Seat result ── -->
+  <div class="game-view" id="view-hotseat-result">
+    <h2 style="text-align:center;margin-bottom:4px;">🪑 熱座回顧</h2>
+    <div class="card w100 mb12 text-center">
+      <span id="hsr-av" style="font-size:2rem;"></span>
+      <div style="font-weight:800;" id="hsr-name"></div>
+      <div id="hsr-answers" style="margin-top:10px;text-align:left;"></div>
+    </div>
+    <div id="leaderboard-mini-hotseat"></div>
+    <div id="hsr-host-controls"></div>
+  </div>
+
+  <!-- ── Sub-view: Final Report ── -->
+  <div class="game-view" id="view-report">
+    <h1 class="logo" style="font-size:1.8rem;">🎊 友情報告</h1>
+    <p class="subtitle" style="margin-bottom:20px;">看看大家有多了解彼此！</p>
+    <div id="report-awards" class="w100"></div>
+    <h3 style="margin-top:8px;">🏆 積分排行榜</h3>
+    <div id="report-leaderboard" class="card w100 mb12"></div>
+    <h3>🏷️ 印象檔案</h3>
+    <div id="report-profiles" class="w100 mb12"></div>
+
+    <!-- Share actions -->
+    <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+      <button class="btn btn-primary w100" onclick="downloadReportImage()">📸 下載分享圖（存到 IG / LINE）</button>
+      <button class="btn btn-ghost w100" onclick="copyReportText()">🔗 複製文字戰報</button>
+      <button class="btn btn-secondary w100" onclick="backToLobby()">🔁 回到大廳再玩一局</button>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Type Choice (choice mode) ── -->
+  <div class="game-view" id="view-type-choice">
+    <div class="card w100 text-center mb12">
+      <span id="tc-av" style="font-size:2.5rem;display:block;margin-bottom:6px;"></span>
+      <div style="font-weight:800;font-size:1.1rem;" id="tc-name"></div>
+      <div style="color:var(--text-light);font-size:0.9rem;font-weight:600;">請選擇你的挑戰！</div>
+    </div>
+    <div class="type-choice-wrap" id="type-choice-active">
+      <button class="type-choice-btn truth" onclick="showDepthSelect()">
+        <span class="icon">💬</span>
+        <span>真心話</span>
+        <span style="font-size:0.75rem;font-weight:600;opacity:0.7;">說出秘密</span>
+      </button>
+      <button class="type-choice-btn dare" onclick="selectType('dare')">
+        <span class="icon">🔥</span>
+        <span>大冒險</span>
+        <span style="font-size:0.75rem;font-weight:600;opacity:0.7;">接受挑戰</span>
+      </button>
+    </div>
+
+    <!-- Depth selector (appears after choosing 真心話) -->
+    <div id="depth-select" style="display:none;width:100%;margin-top:16px;">
+      <div class="field-label">選擇真心話的深度 🌊</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-ghost" onclick="selectType('truth','ice')">🧊 破冰　<span style="opacity:.6;font-size:.85rem;">輕鬆暖場</span></button>
+        <button class="btn btn-ghost" onclick="selectType('truth','normal')">🙂 普通　<span style="opacity:.6;font-size:.85rem;">日常八卦</span></button>
+        <button class="btn btn-ghost" onclick="selectType('truth','deep')">💗 深入　<span style="opacity:.6;font-size:.85rem;">內心話</span></button>
+        <button class="btn btn-ghost" onclick="selectType('truth','soul')">🌌 靈魂拷問　<span style="opacity:.6;font-size:.85rem;">直擊核心</span></button>
+      </div>
+    </div>
+
+    <div class="waiting-msg" id="type-choice-wait" style="display:none;">
+      等待 <strong id="type-wait-name"></strong> 選擇<span class="w-dots"></span>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Auto Reveal (random mode) ── -->
+  <div class="game-view" id="view-auto-reveal">
+    <div class="card w100 text-center mb12">
+      <span id="ar-av" style="font-size:2.5rem;display:block;margin-bottom:6px;"></span>
+      <div style="font-weight:800;font-size:1.1rem;" id="ar-name"></div>
+    </div>
+    <div class="flip-container">
+      <div class="flip-inner" id="flip-inner">
+        <div class="flip-front">🎴</div>
+        <div class="flip-back" id="flip-back"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Answer ── -->
+  <div class="game-view" id="view-answer">
+    <div class="card w100 mb12">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <span id="ans-av" style="font-size:2rem;"></span>
+        <div>
+          <div style="font-weight:800;" id="ans-name"></div>
+          <div style="font-size:0.82rem;color:var(--text-light);font-weight:600;">正在回答...</div>
+        </div>
+      </div>
+      <div class="question-card" id="ans-q-card">
+        <div class="type-label" id="ans-type-label"></div>
+        <div class="q-text" id="ans-q-text"></div>
+      </div>
+    </div>
+
+    <!-- For the selected player -->
+    <div id="ans-input-section" style="display:none;width:100%;">
+      <!-- Answer mode toggle -->
+      <div class="answer-mode-toggle">
+        <button class="mode-btn active" id="amode-text-btn" onclick="setAnswerMode('text')">📝 打字回答</button>
+        <button class="mode-btn" id="amode-voice-btn" onclick="setAnswerMode('voice')">🎤 語音回答</button>
+      </div>
+
+      <!-- Text mode -->
+      <div id="ans-text-mode">
+        <div class="field-label">你的回答</div>
+        <textarea id="ans-textarea" placeholder="輸入你的回答..."></textarea>
+        <button class="btn btn-primary mt12" onclick="submitAnswer()">✅ 送出回答</button>
+      </div>
+
+      <!-- Voice mode -->
+      <div id="ans-voice-mode" style="display:none;">
+        <div class="voice-record-wrap">
+          <div class="record-timer" id="record-timer"></div>
+          <button class="record-btn" id="record-btn" onclick="toggleRecording()">🎤</button>
+          <p class="record-hint" id="record-hint">點擊麥克風開始錄音</p>
+          <div class="voice-preview" id="voice-preview" style="display:none;">
+            <audio id="voice-playback" controls></audio>
+          </div>
+          <button class="btn btn-primary w100" id="voice-submit-btn" style="display:none;" onclick="submitVoiceAnswer()">
+            ✅ 送出語音回答
+          </button>
+          <button class="btn btn-ghost w100 btn-sm" id="voice-redo-btn" style="display:none;" onclick="redoRecording()">
+            🔄 重新錄音
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- For others -->
+    <div id="ans-wait-section" class="waiting-msg" style="display:none;">
+      等待 <strong id="ans-wait-name"></strong> 回答<span class="w-dots"></span>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Voting ── -->
+  <div class="game-view" id="view-voting">
+    <div class="card w100 mb12">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <span id="vote-av" style="font-size:2rem;"></span>
+        <div style="font-weight:800;" id="vote-name"></div>
+      </div>
+      <div class="question-card mb12" id="vote-q-card">
+        <div class="type-label" id="vote-type-label"></div>
+        <div class="q-text" id="vote-q-text"></div>
+      </div>
+      <div class="field-label mt8">回答</div>
+      <div id="vote-answer-box"></div>
+    </div>
+
+    <!-- Voter status -->
+    <div class="card w100 mb12">
+      <div class="field-label">投票狀況</div>
+      <div class="voter-grid" id="voter-grid"></div>
+    </div>
+
+    <!-- Vote buttons (for non-current players) -->
+    <div id="vote-action" style="width:100%;display:none;">
+      <div class="vote-btns">
+        <button class="vote-btn believe" id="vbtn-believe" onclick="submitVote('believe')">
+          <span class="v-icon">✅</span>
+          <span>真心</span>
+          <span style="font-size:0.75rem;font-weight:600;opacity:0.7;">我相信 TA</span>
+        </button>
+        <button class="vote-btn doubt" id="vbtn-doubt" onclick="submitVote('doubt')">
+          <span class="v-icon">🤔</span>
+          <span>存疑</span>
+          <span style="font-size:0.75rem;font-weight:600;opacity:0.7;">我不太信</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- For the selected player waiting -->
+    <div id="vote-waiting" class="waiting-msg" style="display:none;">
+      等待大家投票<span class="w-dots"></span>
+    </div>
+  </div>
+
+  <!-- ── Sub-view: Results ── -->
+  <div class="game-view" id="view-results">
+    <h2 style="text-align:center;margin-bottom:4px;">📊 投票結果</h2>
+
+    <div class="card w100 mb12">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <span id="res-av" style="font-size:2rem;"></span>
+        <div style="font-weight:800;" id="res-name"></div>
+      </div>
+      <div class="question-card mb12" id="res-q-card">
+        <div class="type-label" id="res-type-label"></div>
+        <div class="q-text" id="res-q-text"></div>
+      </div>
+      <div id="res-answer-box"></div>
+    </div>
+
+    <div class="card w100 mb12">
+      <div class="field-label">票數統計</div>
+      <div class="result-stat">
+        <span>✅ 真心 <span id="believe-count">0</span> 票</span>
+        <span>🤔 存疑 <span id="doubt-count">0</span> 票</span>
+      </div>
+      <div class="result-bar-wrap mt8">
+        <div class="result-bar" id="believe-bar" style="width:0%"></div>
+      </div>
+
+      <div class="verdict" id="verdict-text"></div>
+
+      <div class="field-label">大家怎麼投的</div>
+      <div class="vote-detail-grid" id="vote-detail-grid"></div>
+    </div>
+
+    <!-- Impression tags -->
+    <div class="card w100 mb12" id="tag-card">
+      <div class="field-label">給 <span id="tag-target-name"></span> 貼個印象標籤 🏷️</div>
+      <div id="tag-options-wrap" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"></div>
+      <div id="tag-result" style="display:none;margin-top:10px;">
+        <div class="field-label">目前印象</div>
+        <div class="vote-detail-grid" id="tag-tally"></div>
+      </div>
+    </div>
+
+    <!-- Mini leaderboard -->
+    <div id="leaderboard-mini-classic"></div>
+
+    <div id="results-host-controls"></div>
+  </div>
+
+</div><!-- end #screen-game -->
+
+<!-- ═══════════════════════════════════════
+     HISTORY PANEL
+══════════════════════════════════════════ -->
+<div id="history-panel">
+  <div id="history-backdrop" onclick="closeHistory()"></div>
+  <div id="history-drawer">
+    <div class="hist-header">
+      <h3 style="margin:0;">📜 本局紀錄</h3>
+      <button class="hist-close" onclick="closeHistory()">✕</button>
+    </div>
+    <div id="history-list">
+      <p style="color:var(--text-light);font-size:0.9rem;font-weight:600;text-align:center;padding:20px 0;">
+        還沒有紀錄喔！
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Floating history button -->
+<button id="hist-fab" onclick="openHistory()">📜 歷史紀錄</button>
+
+<!-- Toast notification -->
+<div id="toast"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+const socket = io();
+
+// Voice recording state
+let mediaRecorder = null;
+let audioChunks = [];
+let recordTimerInterval = null;
+let recordSeconds = 0;
+let currentAudioUrl = null; // ObjectURL for current recording
+
+let myId = null;
+let myRoom = null;
+let setupMode = 'create'; // 'create' | 'join'
+let selectedAvatar = '🦊';
+let gameMode = 'choice';
+
+let spinnerAngle = 0;
+let animFrameId = null;
+let isSpinning = false;
+
+const AVATARS = ['🦊','🐼','🐸','🦄','🐧','🦁','🐙','🍄','🌈','🎃','👾','🤖'];
+const SLICE_COLORS = ['#A8D8EA','#FFE8A3','#B8F0D4','#FFB5B5','#D4B8F0','#FFD4A8','#C8F0B8','#F0C8E8'];
+
+// ══════════════════════════════════════════
+// BACKGROUND DECORATIONS
+// ══════════════════════════════════════════
+(function initBgDec() {
+  const items = ['⭐','💫','✨','❤️','💜','🎈','❓','🌟','💎','🎀'];
+  const container = document.getElementById('bg-dec');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'dec-item';
+    el.textContent = items[Math.floor(Math.random() * items.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (8 + Math.random() * 12) + 's';
+    el.style.animationDelay = (-Math.random() * 20) + 's';
+    el.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+    container.appendChild(el);
+  }
+})();
+
+// ══════════════════════════════════════════
+// SCREEN MANAGEMENT
+// ══════════════════════════════════════════
+const SCREENS = ['home','setup','lobby','game'];
+
+function showScreen(name) {
+  SCREENS.forEach(id => {
+    const el = document.getElementById('screen-' + id);
+    el.classList.toggle('active', id === name);
+  });
+}
+
+function showGameView(name) {
+  document.querySelectorAll('.game-view').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('view-' + name);
+  if (el) el.classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// AVATAR GRID INIT
+// ══════════════════════════════════════════
+(function initAvatarGrid() {
+  const grid = document.getElementById('avatar-grid');
+  AVATARS.forEach(av => {
+    const btn = document.createElement('div');
+    btn.className = 'avatar-option' + (av === selectedAvatar ? ' selected' : '');
+    btn.textContent = av;
+    btn.onclick = () => {
+      document.querySelectorAll('.avatar-option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedAvatar = av;
+    };
+    grid.appendChild(btn);
+  });
+})();
+
+// ══════════════════════════════════════════
+// SETUP SCREEN
+// ══════════════════════════════════════════
+function goSetup(mode) {
+  setupMode = mode;
+  document.getElementById('setup-title').textContent = mode === 'create' ? '建立新房間' : '加入房間';
+  document.getElementById('join-code-row').style.display = mode === 'join' ? 'block' : 'none';
+  document.getElementById('mode-row').style.display = mode === 'create' ? 'block' : 'none';
+  document.getElementById('setup-submit-btn').textContent = mode === 'create' ? '建立房間 🏠' : '加入房間 🚪';
+  showScreen('setup');
+}
+
+function setMode(mode, btn) {
+  gameMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function submitSetup() {
+  const nick = document.getElementById('inp-nick').value.trim();
+  if (!nick) return showToast('請輸入暱稱 😊');
+
+  if (setupMode === 'join') {
+    const code = document.getElementById('inp-code').value.trim().toUpperCase();
+    if (code.length !== 4) return showToast('請輸入 4 碼房間代碼');
+    socket.emit('joinRoom', { nickname: nick, avatar: selectedAvatar, code });
+  } else {
+    socket.emit('createRoom', { nickname: nick, avatar: selectedAvatar, mode: gameMode });
+  }
+}
+
+// ══════════════════════════════════════════
+// LOBBY
+// ══════════════════════════════════════════
+function renderLobby(code, room) {
+  document.getElementById('lobby-code').textContent = code;
+  document.getElementById('lobby-mode-badge').textContent = room.mode === 'random' ? '🎲 隨機模式' : '🎯 自選模式';
+  renderPlayerList(room);
+
+  const isH = room.hostId === myId;
+  document.getElementById('start-btn-wrap').style.display = isH ? 'block' : 'none';
+  document.getElementById('wait-start-msg').style.display = isH ? 'none' : 'block';
+  updateStartHint(room);
+}
+
+function renderPlayerList(room) {
+  const list = document.getElementById('player-list');
+  list.innerHTML = '';
+  document.getElementById('player-count').textContent = room.players.length;
+
+  room.players.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'player-item';
+    el.innerHTML = `
+      <span class="av">${p.avatar}</span>
+      <span class="name">${esc(p.nickname)}${p.id === myId ? ' <span style="color:var(--purple);font-size:0.8rem;">(你)</span>' : ''}</span>
+      ${p.isHost ? '<span class="host-badge">👑 房主</span>' : ''}
+    `;
+    list.appendChild(el);
+  });
+}
+
+function updateStartHint(room) {
+  const hint = document.getElementById('start-hint');
+  if (room.players.length < 2) {
+    document.getElementById('start-btn').disabled = true;
+    hint.textContent = '需要至少 2 位玩家才能開始';
+  } else {
+    document.getElementById('start-btn').disabled = false;
+    hint.textContent = `目前 ${room.players.length} 位玩家，可以開始囉！`;
+  }
+}
+
+function copyCode() {
+  const code = document.getElementById('lobby-code').textContent;
+  navigator.clipboard.writeText(code).then(() => showToast('代碼已複製！'));
+}
+
+function startGame() {
+  socket.emit('startGame');
+}
+
+// ══════════════════════════════════════════
+// SPINNER / CANVAS
+// ══════════════════════════════════════════
+function drawWheel(players, angle) {
+  const canvas = document.getElementById('spinner-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W / 2, cy = H / 2;
+  const radius = Math.min(W, H) / 2 - 8;
+  const n = players.length;
+  const sliceAngle = (2 * Math.PI) / n;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Outer shadow ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius + 4, 0, 2 * Math.PI);
+  ctx.fillStyle = 'rgba(0,0,0,0.08)';
+  ctx.fill();
+
+  for (let i = 0; i < n; i++) {
+    const start = angle + i * sliceAngle - Math.PI / 2;
+    const end   = start + sliceAngle;
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, radius, start, end);
+    ctx.closePath();
+    ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
+    ctx.fill();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Text in slice
+    const mid = start + sliceAngle / 2;
+    const tr  = radius * 0.62;
+    const tx  = cx + tr * Math.cos(mid);
+    const ty  = cy + tr * Math.sin(mid);
+
+    ctx.save();
+    ctx.translate(tx, ty);
+    ctx.rotate(mid + Math.PI / 2);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Emoji
+    ctx.font = n <= 4 ? '26px serif' : '20px serif';
+    ctx.fillText(players[i].avatar, 0, n <= 4 ? -14 : -11);
+
+    // Name
+    ctx.font = `bold ${n <= 4 ? 13 : 11}px Nunito, sans-serif`;
+    ctx.fillStyle = '#333';
+    const displayName = players[i].nickname.length > 4
+      ? players[i].nickname.substring(0, 3) + '…'
+      : players[i].nickname;
+    ctx.fillText(displayName, 0, n <= 4 ? 10 : 8);
+
+    ctx.restore();
+  }
+
+  // Center circle
+  ctx.beginPath();
+  ctx.arc(cx, cy, 42, 0, 2 * Math.PI);
+  ctx.fillStyle = '#fff';
+  ctx.fill();
+  ctx.strokeStyle = '#EEE';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+}
+
+function requestSpin() {
+  if (isSpinning) return;
+  socket.emit('requestSpin');
+}
+
+function animateSpin(targetIndex) {
+  if (!myRoom) return;
+  const n = myRoom.players.length;
+  const sliceAngle = (2 * Math.PI) / n;
+
+  // Target: center of targetIndex slice should be at -π/2 (12 o'clock)
+  // With current angle θ, slice i's center is at: θ + i*sa + sa/2 - π/2
+  // We want: finalAngle + targetIndex*sa + sa/2 - π/2 = -π/2 (top)
+  // => finalAngle = -targetIndex*sa - sa/2
+  const targetAngle = -targetIndex * sliceAngle - sliceAngle / 2;
+  // Add extra full rotations (spin drama)
+  const extraSpins = 2 * Math.PI * (5 + Math.floor(Math.random() * 3));
+  const finalAngle = targetAngle + extraSpins;
+
+  const startAngle = spinnerAngle;
+  const startTime  = performance.now();
+  const duration   = 4000;
+
+  isSpinning = true;
+  document.getElementById('spin-center-btn').disabled = true;
+
+  function frame(now) {
+    const t = Math.min((now - startTime) / duration, 1);
+    const eased = easeOutQuart(t);
+    spinnerAngle = startAngle + (finalAngle - startAngle) * eased;
+    drawWheel(myRoom.players, spinnerAngle);
+
+    if (t < 1) {
+      animFrameId = requestAnimationFrame(frame);
+    } else {
+      spinnerAngle = finalAngle;
+      isSpinning = false;
+    }
+  }
+  animFrameId = requestAnimationFrame(frame);
+}
+
+function easeOutQuart(t) {
+  return 1 - Math.pow(1 - t, 4);
+}
+
+// ══════════════════════════════════════════
+// GAME ACTIONS
+// ══════════════════════════════════════════
+function requestRoundPanel() {
+  socket.emit('requestRoundPanel');
+}
+
+function chooseRoundMode(roundMode) {
+  socket.emit('chooseRoundMode', { roundMode });
+}
+
+function showDepthSelect() {
+  document.getElementById('type-choice-active').style.display = 'none';
+  document.getElementById('depth-select').style.display = 'block';
+}
+
+function selectType(type, level) {
+  socket.emit('selectType', { type, level });
+}
+
+// Guess mode actions
+function guessSecretPick(i) { socket.emit('guessSecretPick', { optionIndex: i }); }
+function guessSubmit(i) { socket.emit('guessSubmit', { optionIndex: i }); }
+// Chemistry
+function chemistrySubmit(i) { socket.emit('chemistrySubmit', { optionIndex: i }); }
+// Tags
+function submitTag(targetId, emoji) { socket.emit('submitTag', { targetId, emoji }); }
+// End game
+function endGame() { socket.emit('endGame'); }
+function backToLobby() { socket.emit('backToLobby'); }
+
+// ── Reusable host control renderer (下一輪 / 結束遊戲) ──
+function renderHostControls(containerId, isHost) {
+  const el = document.getElementById(containerId);
+  if (isHost) {
+    el.innerHTML = `
+      <button class="btn btn-primary w100 mb12" onclick="nextRound()">🎡 下一輪</button>
+      <button class="btn btn-ghost w100" onclick="endGame()">🏁 結束遊戲，看報告</button>`;
+  } else {
+    el.innerHTML = `<div class="waiting-msg">等待房主進入下一輪<span class="w-dots"></span></div>`;
+  }
+}
+
+// ── Reusable leaderboard renderer ──
+function renderLeaderboard(containerId, lb) {
+  const el = document.getElementById(containerId);
+  if (!el || !lb) return;
+  el.innerHTML = `<div class="card w100 mb12"><div class="field-label">🏆 即時排行榜</div>` +
+    lb.map((p, i) => `
+      <div class="lb-row ${i === 0 ? 'top1' : ''}">
+        <span class="lb-rank">${i === 0 ? '👑' : i + 1}</span>
+        <span class="lb-av">${p.avatar}</span>
+        <span class="lb-name">${esc(p.nickname)}</span>
+        <span class="lb-score">${p.score} 分</span>
+      </div>`).join('') + `</div>`;
+}
+
+function submitAnswer() {
+  const answer = document.getElementById('ans-textarea').value.trim();
+  if (!answer) return showToast('請輸入你的回答 ✏️');
+  socket.emit('submitAnswer', { answer });
+  document.getElementById('ans-textarea').disabled = true;
+  document.getElementById('ans-input-section').style.display = 'none';
+  document.getElementById('ans-wait-section').style.display = 'block';
+  document.getElementById('ans-wait-name').textContent = '你的回答已送出！等待投票';
+}
+
+// ── Answer Mode Toggle ──
+function setAnswerMode(mode) {
+  const isVoice = mode === 'voice';
+  document.getElementById('ans-text-mode').style.display  = isVoice ? 'none' : 'block';
+  document.getElementById('ans-voice-mode').style.display = isVoice ? 'block' : 'none';
+  document.getElementById('amode-text-btn').classList.toggle('active', !isVoice);
+  document.getElementById('amode-voice-btn').classList.toggle('active',  isVoice);
+  if (isVoice) resetRecordingUI();
+}
+
+function resetRecordingUI() {
+  stopRecording();
+  audioChunks = [];
+  recordSeconds = 0;
+  document.getElementById('record-timer').textContent = '';
+  document.getElementById('record-btn').textContent = '🎤';
+  document.getElementById('record-btn').classList.remove('recording');
+  document.getElementById('record-hint').textContent = '點擊麥克風開始錄音';
+  document.getElementById('voice-preview').style.display = 'none';
+  document.getElementById('voice-submit-btn').style.display = 'none';
+  document.getElementById('voice-redo-btn').style.display = 'none';
+  if (currentAudioUrl) { URL.revokeObjectURL(currentAudioUrl); currentAudioUrl = null; }
+}
+
+function redoRecording() {
+  resetRecordingUI();
+}
+
+// ── MediaRecorder ──
+async function toggleRecording() {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    stopRecording();
+  } else {
+    await startRecording();
+  }
+}
+
+async function startRecording() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    audioChunks = [];
+
+    // Prefer webm/opus; fallback to browser default
+    const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+      ? 'audio/webm;codecs=opus'
+      : MediaRecorder.isTypeSupported('audio/webm')
+        ? 'audio/webm'
+        : '';
+
+    mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      finaliseRecording();
+    };
+    mediaRecorder.start(200); // collect chunks every 200ms
+
+    recordSeconds = 0;
+    clearInterval(recordTimerInterval);
+    recordTimerInterval = setInterval(() => {
+      recordSeconds++;
+      if (recordSeconds >= 60) stopRecording(); // max 60 s
+      const m = String(Math.floor(recordSeconds / 60)).padStart(2, '0');
+      const s = String(recordSeconds % 60).padStart(2, '0');
+      document.getElementById('record-timer').textContent = `${m}:${s}`;
+    }, 1000);
+
+    document.getElementById('record-btn').textContent = '⏹';
+    document.getElementById('record-btn').classList.add('recording');
+    document.getElementById('record-hint').textContent = '錄音中⋯ 再次點擊停止';
+    document.getElementById('voice-preview').style.display = 'none';
+    document.getElementById('voice-submit-btn').style.display = 'none';
+    document.getElementById('voice-redo-btn').style.display = 'none';
+  } catch (err) {
+    showToast('無法存取麥克風，請允許瀏覽器權限 😢');
+  }
+}
+
+function stopRecording() {
+  clearInterval(recordTimerInterval);
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop(); // triggers onstop → finaliseRecording
+  }
+}
+
+function finaliseRecording() {
+  if (!audioChunks.length) return;
+  const mimeType = mediaRecorder ? (mediaRecorder.mimeType || 'audio/webm') : 'audio/webm';
+  const blob = new Blob(audioChunks, { type: mimeType });
+  if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+  currentAudioUrl = URL.createObjectURL(blob);
+
+  const playback = document.getElementById('voice-playback');
+  playback.src = currentAudioUrl;
+  document.getElementById('voice-preview').style.display = 'block';
+  document.getElementById('voice-submit-btn').style.display = 'block';
+  document.getElementById('voice-redo-btn').style.display = 'block';
+  document.getElementById('record-btn').textContent = '🎤';
+  document.getElementById('record-btn').classList.remove('recording');
+  document.getElementById('record-hint').textContent = '聽聽看，滿意的話就送出吧！';
+}
+
+function submitVoiceAnswer() {
+  if (!audioChunks.length) return showToast('請先錄音！');
+  const mimeType = mediaRecorder ? (mediaRecorder.mimeType || 'audio/webm') : 'audio/webm';
+  const blob = new Blob(audioChunks, { type: mimeType });
+
+  showToast('上傳語音中⋯');
+  blob.arrayBuffer().then(buffer => {
+    socket.emit('submitVoiceAnswer', { audioData: buffer, mimeType });
+    document.getElementById('ans-input-section').style.display = 'none';
+    document.getElementById('ans-wait-section').style.display = 'block';
+    document.getElementById('ans-wait-name').textContent = '語音已送出！等待大家投票';
+  });
+}
+
+// ── Render answer box (text or voice) ──
+function renderAnswerBox(containerId, answer, audioData, mimeType) {
+  const box = document.getElementById(containerId);
+  if (audioData) {
+    const blob = new Blob([audioData], { type: mimeType || 'audio/webm' });
+    const url  = URL.createObjectURL(blob);
+    box.innerHTML = `
+      <div class="voice-listen-card">
+        <span class="listen-icon">🔊</span>
+        <span class="listen-label">語音回答</span>
+        <audio controls src="${url}"></audio>
+      </div>`;
+  } else {
+    box.innerHTML = `<div class="answer-box">${esc(answer)}</div>`;
+  }
+}
+
+function submitVote(vote) {
+  socket.emit('submitVote', { vote });
+  document.getElementById('vbtn-believe').disabled = true;
+  document.getElementById('vbtn-doubt').disabled = true;
+  document.getElementById('vbtn-' + vote).classList.add('selected-vote');
+  showToast(vote === 'believe' ? '投了「真心」✅' : '投了「存疑」🤔');
+}
+
+function nextRound() {
+  socket.emit('nextRound');
+}
+
+// ══════════════════════════════════════════
+// RENDER HELPERS
+// ══════════════════════════════════════════
+function renderTypeLabel(el, type) {
+  el.textContent = type === 'truth' ? '💬 真心話' : '🔥 大冒險';
+}
+
+function setCardType(card, type) {
+  card.className = 'question-card mb12 ' + type;
+}
+
+function renderVoterGrid(players, currentPlayerId, votes) {
+  const grid = document.getElementById('voter-grid');
+  grid.innerHTML = '';
+  players.forEach(p => {
+    if (p.id === currentPlayerId) return;
+    const voted = votes && votes[p.id];
+    const chip = document.createElement('div');
+    chip.className = 'voter-chip' + (voted ? ' voted' : '');
+    chip.innerHTML = `<span class="v-av">${p.avatar}</span><span>${esc(p.nickname)}</span>${voted ? '<span class="tick"> ✓</span>' : ''}`;
+    chip.id = 'voter-' + p.id;
+    grid.appendChild(chip);
+  });
+}
+
+function updateVoterGrid(voterId) {
+  const chip = document.getElementById('voter-' + voterId);
+  if (chip) {
+    chip.classList.add('voted');
+    if (!chip.querySelector('.tick')) {
+      chip.insertAdjacentHTML('beforeend', '<span class="tick"> ✓</span>');
+    }
+  }
+}
+
+function renderHistory(history) {
+  const list = document.getElementById('history-list');
+  if (!history || history.length === 0) {
+    list.innerHTML = '<p style="color:var(--text-light);font-size:0.9rem;font-weight:600;text-align:center;padding:20px 0;">還沒有紀錄喔！</p>';
+    return;
+  }
+  list.innerHTML = '';
+  [...history].reverse().forEach(entry => {
+    const el = document.createElement('div');
+    el.className = 'hist-entry';
+
+    if (entry.roundMode === 'guess') {
+      el.innerHTML = `
+        <div class="he-meta">
+          <span class="he-av">${entry.player.avatar}</span>
+          <span class="he-name">${esc(entry.player.nickname)}</span>
+          <span class="he-type" style="margin-left:auto;background:var(--blue-light);color:#1a6080;">🔮 猜題</span>
+        </div>
+        <div class="he-q">${esc(entry.question)}</div>
+        <div class="he-a">答案：${esc(entry.answer || '')}</div>
+        <div class="he-votes">${entry.rightCount} 人猜中</div>`;
+    } else if (entry.roundMode === 'chemistry') {
+      el.innerHTML = `
+        <div class="he-meta">
+          <span class="he-av">${entry.playerA.avatar}${entry.playerB.avatar}</span>
+          <span class="he-name">${esc(entry.playerA.nickname)} & ${esc(entry.playerB.nickname)}</span>
+          <span class="he-type" style="margin-left:auto;background:var(--orange-light);color:#884400;">🤝 默契</span>
+        </div>
+        <div class="he-q">${esc(entry.question)}</div>
+        <div class="he-a">${esc(entry.answer || '')}</div>
+        <div class="he-votes">${entry.match ? '✅ 默契吻合' : '❌ 答案不同'}</div>`;
+    } else {
+      el.innerHTML = `
+        <div class="he-meta">
+          <span class="he-av">${entry.player.avatar}</span>
+          <span class="he-name">${esc(entry.player.nickname)}</span>
+          <span class="he-type ${entry.type}">${entry.type === 'truth' ? '💬 真心話' : '🔥 大冒險'}</span>
+        </div>
+        <div class="he-q">${esc(entry.question)}</div>
+        <div class="he-a">${esc(entry.answer || '（未回答）')}</div>
+        <div class="he-votes">✅ 真心 ${entry.believeCount} 票 &nbsp;|&nbsp; 🤔 存疑 ${entry.doubtCount} 票</div>`;
+    }
+    list.appendChild(el);
+  });
+}
+
+// ══════════════════════════════════════════
+// HISTORY PANEL
+// ══════════════════════════════════════════
+function openHistory() {
+  document.getElementById('history-panel').classList.add('open');
+}
+function closeHistory() {
+  document.getElementById('history-panel').classList.remove('open');
+}
+
+// ══════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ══════════════════════════════════════════
+// UTILITY
+// ══════════════════════════════════════════
+function esc(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function getCurrentPlayer(room) {
+  return room && room.currentPlayerIndex !== null ? room.players[room.currentPlayerIndex] : null;
+}
+
+// ══════════════════════════════════════════
+// SOCKET EVENTS
+// ══════════════════════════════════════════
+socket.on('connect', () => {
+  myId = socket.id;
+});
+
+socket.on('gameError', ({ msg }) => {
+  showToast('❌ ' + msg);
+});
+
+socket.on('roomCreated', ({ code, room }) => {
+  myRoom = room;
+  gameMode = room.mode;
+  renderLobby(code, room);
+  showScreen('lobby');
+});
+
+socket.on('roomJoined', ({ code, room }) => {
+  myRoom = room;
+  gameMode = room.mode;
+  renderLobby(code, room);
+  showScreen('lobby');
+});
+
+socket.on('roomUpdated', (room) => {
+  myRoom = room;
+  renderLobby(room.code, room);
+});
+
+socket.on('playerLeft', ({ room }) => {
+  myRoom = room;
+  showToast('有玩家離開了房間');
+  if (room.gameState === 'lobby') {
+    renderLobby(room.code, room);
+  } else {
+    renderPlayerList(room);
+    // Update host controls
+    const isH = room.hostId === myId;
+    if (document.getElementById('screen-game').classList.contains('active')) {
+      updateHostControls(isH);
+    }
+  }
+});
+
+socket.on('gameStarted', (room) => {
+  myRoom = room;
+  document.getElementById('hist-fab').classList.add('visible');
+  showScreen('game');
+  showGameView('spinner');
+  drawWheel(room.players, spinnerAngle);
+  const isH = room.hostId === myId;
+  document.getElementById('spin-center-btn').style.display = isH ? 'flex' : 'none';
+  document.getElementById('spin-status').textContent = isH ? '點「轉！」開始' : '等待房主轉動轉盤';
+});
+
+socket.on('spinTo', ({ playerIndex }) => {
+  document.getElementById('spin-center-btn').disabled = true;
+  document.getElementById('spin-status').textContent = '轉動中...';
+  animateSpin(playerIndex);
+});
+
+socket.on('playerSelected', ({ playerIndex, player }) => {
+  myRoom.currentPlayerIndex = playerIndex;
+  isSpinning = false;
+  showGameView('selected');
+
+  document.getElementById('sel-av').textContent  = player.avatar;
+  document.getElementById('sel-name').textContent = player.nickname;
+
+  const isH = myRoom.hostId === myId;
+  document.getElementById('question-btn-wrap').style.display = isH ? 'block' : 'none';
+  document.getElementById('wait-question-msg').style.display = isH ? 'none' : 'block';
+});
+
+// ── Round panel: host picks the round mode ──
+socket.on('showRoundPanel', () => {
+  const cp = getCurrentPlayer(myRoom);
+  if (!cp) return;
+  const isH = myRoom.hostId === myId;
+  showGameView('round-panel');
+  document.getElementById('rp-av').textContent   = cp.avatar;
+  document.getElementById('rp-name').textContent = cp.nickname;
+  document.getElementById('round-mode-host').style.display = isH ? 'flex' : 'none';
+  document.getElementById('round-mode-wait').style.display = isH ? 'none' : 'block';
+});
+
+socket.on('showTypeChoice', () => {
+  const cp = getCurrentPlayer(myRoom);
+  if (!cp) return;
+  const isMe = cp.id === myId;
+  showGameView('type-choice');
+
+  // Reset depth selector state
+  document.getElementById('depth-select').style.display = 'none';
+
+  document.getElementById('tc-av').textContent   = cp.avatar;
+  document.getElementById('tc-name').textContent = cp.nickname;
+  document.getElementById('type-choice-active').style.display = isMe ? 'flex' : 'none';
+  document.getElementById('type-choice-wait').style.display   = isMe ? 'none' : 'block';
+  document.getElementById('type-wait-name').textContent = cp.nickname;
+});
+
+// ══════════════════════════════════════════
+// GUESS MODE
+// ══════════════════════════════════════════
+socket.on('guessStartPicking', ({ player, question, options }) => {
+  myRoom.currentPlayerIndex = myRoom.players.findIndex(p => p.id === player.id);
+  const isMe = player.id === myId;
+  showGameView('guess-pick');
+  document.getElementById('gp-av').textContent = player.avatar;
+  document.getElementById('gp-name').textContent = player.nickname;
+  document.getElementById('gp-question').textContent = question;
+
+  const optWrap = document.getElementById('gp-options');
+  if (isMe) {
+    optWrap.style.display = 'flex';
+    optWrap.innerHTML = options.map((o, i) =>
+      `<button class="opt-btn" onclick="guessSecretPick(${i})"><span class="opt-letter">${String.fromCharCode(65+i)}</span>${esc(o)}</button>`).join('');
+    document.getElementById('gp-wait').style.display = 'none';
+  } else {
+    optWrap.style.display = 'none';
+    document.getElementById('gp-wait').style.display = 'block';
+    document.getElementById('gp-wait-name').textContent = player.nickname;
+  }
+});
+
+socket.on('guessStartGuessing', ({ player, question, options }) => {
+  const isMe = player.id === myId;
+  showGameView('guess-guess');
+  document.getElementById('gg-av').textContent = player.avatar;
+  document.getElementById('gg-name').textContent = player.nickname;
+  document.getElementById('gg-question').textContent = question;
+
+  const optWrap = document.getElementById('gg-options');
+  if (isMe) {
+    optWrap.style.display = 'none';
+    document.getElementById('gg-self').style.display = 'block';
+  } else {
+    optWrap.style.display = 'flex';
+    document.getElementById('gg-self').style.display = 'none';
+    optWrap.innerHTML = options.map((o, i) =>
+      `<button class="opt-btn" id="gg-opt-${i}" onclick="onGuessPick(${i})"><span class="opt-letter">${String.fromCharCode(65+i)}</span>${esc(o)}</button>`).join('');
+  }
+  renderSimpleStatusGrid('gg-voter-grid', myRoom.players, player.id);
+});
+
+function onGuessPick(i) {
+  guessSubmit(i);
+  document.querySelectorAll('#gg-options .opt-btn').forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === i) b.classList.add('picked');
+  });
+  showToast('已送出你的猜測！');
+}
+
+socket.on('guessVoteUpdated', ({ voterId }) => markStatusGrid('gg-voter-grid', voterId));
+
+socket.on('guessComplete', ({ player, question, options, secret, detail, rightCount, totalGuessers, leaderboard, history }) => {
+  showGameView('guess-result');
+  document.getElementById('gr-av').textContent = player.avatar;
+  document.getElementById('gr-name').textContent = player.nickname;
+  document.getElementById('gr-answer').textContent = `${String.fromCharCode(65+secret)}. ${options[secret]}`;
+
+  const summary = document.getElementById('gr-summary');
+  summary.textContent = `${totalGuessers} 人中有 ${rightCount} 人猜對！`;
+  summary.style.color = rightCount > totalGuessers/2 ? 'var(--green)' : 'var(--coral)';
+
+  const det = document.getElementById('gr-detail');
+  det.innerHTML = detail.map(d =>
+    `<div class="vote-detail-chip ${d.correct ? 'believe' : 'doubt'}">${d.avatar} ${esc(d.nickname)} 猜 ${d.guess!=null?String.fromCharCode(65+d.guess):'?'} ${d.correct ? '✅' : '❌'}</div>`).join('');
+
+  renderLeaderboard('leaderboard-mini-guess', leaderboard);
+  renderHostControls('gr-host-controls', myRoom.hostId === myId);
+  renderHistory(history);
+});
+
+// ══════════════════════════════════════════
+// CHEMISTRY MODE
+// ══════════════════════════════════════════
+let chemPair = [];
+socket.on('chemistryStart', ({ playerA, playerB, question, options }) => {
+  chemPair = [playerA.id, playerB.id];
+  const isMe = chemPair.includes(myId);
+  showGameView('chemistry');
+  document.getElementById('ch-avatars').textContent = `${playerA.avatar} 🤝 ${playerB.avatar}`;
+  document.getElementById('ch-names').textContent = `${playerA.nickname} & ${playerB.nickname}`;
+  document.getElementById('ch-question').textContent = question;
+
+  const optWrap = document.getElementById('ch-options');
+  if (isMe) {
+    optWrap.style.display = 'flex';
+    document.getElementById('ch-self').style.display = 'none';
+    optWrap.innerHTML = options.map((o, i) =>
+      `<button class="opt-btn" id="ch-opt-${i}" onclick="onChemPick(${i})"><span class="opt-letter">${String.fromCharCode(65+i)}</span>${esc(o)}</button>`).join('');
+  } else {
+    optWrap.style.display = 'none';
+    document.getElementById('ch-self').style.display = 'block';
+  }
+  const pairPlayers = myRoom.players.filter(p => chemPair.includes(p.id));
+  renderSimpleStatusGridList('ch-status-grid', pairPlayers);
+});
+
+function onChemPick(i) {
+  chemistrySubmit(i);
+  document.querySelectorAll('#ch-options .opt-btn').forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === i) b.classList.add('picked');
+  });
+  showToast('已鎖定你的答案！');
+}
+
+socket.on('chemistryPickUpdated', ({ voterId }) => markStatusGrid('ch-status-grid', voterId));
+
+socket.on('chemistryComplete', ({ playerA, playerB, question, options, pickA, pickB, match, leaderboard, history }) => {
+  showGameView('chemistry-result');
+  document.getElementById('chr-question').textContent = question;
+  document.getElementById('chr-picks').innerHTML = `
+    <div class="vote-detail-chip ${match?'believe':'doubt'}">${playerA.avatar} ${esc(playerA.nickname)}：${esc(options[pickA])}</div>
+    <div class="vote-detail-chip ${match?'believe':'doubt'}">${playerB.avatar} ${esc(playerB.nickname)}：${esc(options[pickB])}</div>`;
+  const v = document.getElementById('chr-verdict');
+  v.textContent = match ? '心有靈犀！默契 +3 分 💞' : '答案不同～再接再厲 😆';
+  v.style.color = match ? 'var(--green)' : 'var(--coral)';
+
+  renderLeaderboard('leaderboard-mini-chem', leaderboard);
+  renderHostControls('chr-host-controls', myRoom.hostId === myId);
+  renderHistory(history);
+});
+
+// ══════════════════════════════════════════
+// GROUP VOTE MODE
+// ══════════════════════════════════════════
+socket.on('groupStart', ({ question, options, players }) => {
+  showGameView('group');
+  document.getElementById('grp-question').textContent = question;
+  const wrap = document.getElementById('grp-options');
+  wrap.innerHTML = options.map((o, i) =>
+    `<button class="opt-btn" id="grp-opt-${i}" onclick="onGroupVote(${i})"><span class="opt-letter">${String.fromCharCode(65+i)}</span>${esc(o)}</button>`).join('');
+  renderSimpleStatusGridList('grp-status-grid', players);
+});
+
+function onGroupVote(i) {
+  socket.emit('groupVote', { optionIndex: i });
+  document.querySelectorAll('#grp-options .opt-btn').forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === i) b.classList.add('picked');
+  });
+  showToast('已投票！');
+}
+
+socket.on('groupVoteUpdated', ({ voterId }) => markStatusGrid('grp-status-grid', voterId));
+
+socket.on('groupComplete', ({ question, options, counts, majorityIdxs, detail, consensus, leaderboard, history }) => {
+  showGameView('group-result');
+  document.getElementById('grpr-question').textContent = question;
+  const total = detail.length;
+  const bars = document.getElementById('grpr-bars');
+  bars.innerHTML = options.map((o, i) => {
+    const pct = total ? Math.round(counts[i] / total * 100) : 0;
+    const isMaj = majorityIdxs.includes(i);
+    const who = detail.filter(d => d.pick === i).map(d => d.avatar).join('');
+    return `
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.9rem;margin-bottom:3px;">
+          <span>${isMaj?'👑 ':''}${String.fromCharCode(65+i)}. ${esc(o)} ${who}</span>
+          <span>${counts[i]} 票</span>
+        </div>
+        <div class="result-bar-wrap" style="height:14px;">
+          <div class="result-bar" style="width:${pct}%;background:${isMaj?'linear-gradient(90deg,var(--green),var(--mint))':'#C8C8C8'};"></div>
+        </div>
+      </div>`;
+  }).join('');
+  const v = document.getElementById('grpr-verdict');
+  v.textContent = `共識度 ${Math.round(consensus*100)}%`;
+  v.style.color = consensus >= 0.6 ? 'var(--green)' : 'var(--coral)';
+
+  renderLeaderboard('leaderboard-mini-group', leaderboard);
+  renderHostControls('grpr-host-controls', myRoom.hostId === myId);
+  renderHistory(history);
+});
+
+// ══════════════════════════════════════════
+// HOT SEAT MODE
+// ══════════════════════════════════════════
+let hsAnswers = [];
+function setupHotseatView(player, index, total, question) {
+  const isMe = player.id === myId;
+  showGameView('hotseat');
+  document.getElementById('hs-av').textContent = player.avatar;
+  document.getElementById('hs-name').textContent = player.nickname;
+  document.getElementById('hs-progress').textContent = `第 ${index+1} / ${total} 題`;
+  document.getElementById('hs-qnum').textContent = index + 1;
+  document.getElementById('hs-question').textContent = question;
+
+  document.getElementById('hs-input').style.display = isMe ? 'block' : 'none';
+  document.getElementById('hs-watch').style.display = isMe ? 'none' : 'block';
+  document.getElementById('hs-watch-name').textContent = player.nickname;
+  const ta = document.getElementById('hs-textarea');
+  ta.value = ''; ta.disabled = false;
+}
+
+socket.on('hotseatStart', ({ player, index, total, question }) => {
+  hsAnswers = [];
+  myRoom.currentPlayerIndex = myRoom.players.findIndex(p => p.id === player.id);
+  document.getElementById('hs-feed-card').style.display = 'none';
+  document.getElementById('hs-feed').innerHTML = '';
+  setupHotseatView(player, index, total, question);
+});
+
+socket.on('hotseatNext', ({ player, index, total, question }) => {
+  setupHotseatView(player, index, total, question);
+});
+
+function submitHotseat() {
+  const ans = document.getElementById('hs-textarea').value.trim();
+  if (!ans) return showToast('輸入回答或按「略過」');
+  socket.emit('hotseatAnswer', { answer: ans });
+  document.getElementById('hs-textarea').disabled = true;
+}
+function submitHotseatSkip() {
+  socket.emit('hotseatAnswer', { answer: '' });
+  document.getElementById('hs-textarea').disabled = true;
+}
+
+socket.on('hotseatComplete', ({ player, answers, leaderboard, history }) => {
+  showGameView('hotseat-result');
+  document.getElementById('hsr-av').textContent = player.avatar;
+  document.getElementById('hsr-name').textContent = player.nickname;
+  document.getElementById('hsr-answers').innerHTML = answers.map((a, i) => `
+    <div style="margin-bottom:10px;">
+      <div class="he-q" style="font-weight:700;">Q${i+1}. ${esc(a.question)}</div>
+      <div class="answer-box" style="margin-top:4px;">${esc(a.answer || '（略過）')}</div>
+    </div>`).join('');
+  renderLeaderboard('leaderboard-mini-hotseat', leaderboard);
+  renderHostControls('hsr-host-controls', myRoom.hostId === myId);
+  renderHistory(history);
+});
+
+// ── Simple status grids (reused for guess/chemistry) ──
+function renderSimpleStatusGrid(gridId, players, excludeId) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  players.forEach(p => {
+    if (p.id === excludeId) return;
+    grid.insertAdjacentHTML('beforeend',
+      `<div class="voter-chip" id="${gridId}-${p.id}"><span class="v-av">${p.avatar}</span><span>${esc(p.nickname)}</span></div>`);
+  });
+}
+function renderSimpleStatusGridList(gridId, players) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  players.forEach(p => {
+    grid.insertAdjacentHTML('beforeend',
+      `<div class="voter-chip" id="${gridId}-${p.id}"><span class="v-av">${p.avatar}</span><span>${esc(p.nickname)}</span></div>`);
+  });
+}
+function markStatusGrid(gridId, voterId) {
+  const chip = document.getElementById(`${gridId}-${voterId}`);
+  if (chip && !chip.classList.contains('voted')) {
+    chip.classList.add('voted');
+    chip.insertAdjacentHTML('beforeend', '<span class="tick"> ✓</span>');
+  }
+}
+
+// ── Final report ──
+let lastReport = null;
+socket.on('finalReport', ({ awards, leaderboard, profiles, totalRounds, history }) => {
+  showGameView('report');
+  document.getElementById('hist-fab').classList.remove('visible');
+  lastReport = { awards, leaderboard, profiles, totalRounds, roomCode: myRoom ? myRoom.code : '' };
+
+  const aw = document.getElementById('report-awards');
+  aw.innerHTML = awards.length ? awards.map((a, i) => `
+    <div class="award-card" style="animation-delay:${i*0.12}s">
+      <span class="aw-icon">${a.icon}</span>
+      <div>
+        <div class="aw-title">${a.title}</div>
+        <div class="aw-name">${a.avatar||''} ${esc(a.name)}</div>
+        <div class="aw-desc">${esc(a.desc)}</div>
+      </div>
+    </div>`).join('') :
+    `<p style="text-align:center;color:var(--text-light);font-weight:600;">這局太短，還沒有獎項～再多玩幾輪吧！</p>`;
+
+  document.getElementById('report-leaderboard').innerHTML = leaderboard.map((p, i) => `
+    <div class="lb-row ${i===0?'top1':''}">
+      <span class="lb-rank">${i===0?'👑':i+1}</span>
+      <span class="lb-av">${p.avatar}</span>
+      <span class="lb-name">${esc(p.nickname)}</span>
+      <span class="lb-score">${p.score} 分</span>
+    </div>`).join('');
+
+  document.getElementById('report-profiles').innerHTML = profiles.map(p => `
+    <div class="profile-card">
+      <div class="pc-head">
+        <span class="pc-av">${p.avatar}</span>
+        <span class="pc-name">${esc(p.nickname)}</span>
+        <span class="pc-score">${p.score} 分</span>
+      </div>
+      <div class="vote-detail-grid">
+        ${p.topTags.length ? p.topTags.map(t => `<span class="tag-tally-chip">${t.emoji} ${t.label} ×${t.count}</span>`).join('')
+          : '<span style="font-size:0.82rem;color:var(--text-light);font-weight:600;">尚無標籤</span>'}
+      </div>
+      ${p.highlight ? `<div style="margin-top:8px;font-size:0.82rem;color:var(--text-light);font-weight:600;border-left:3px solid var(--purple);padding-left:8px;">💬 ${esc(p.highlight.question)}<br><span style="color:var(--text);">「${esc(p.highlight.answer)}」</span></div>` : ''}
+    </div>`).join('');
+
+  renderHistory(history);
+});
+
+// ══════════════════════════════════════════
+// SHARE: download image + copy text
+// ══════════════════════════════════════════
+function buildReportText() {
+  if (!lastReport) return '';
+  let t = `🎲 真心話大冒險 友情報告\n房間 ${lastReport.roomCode} ·  共 ${lastReport.totalRounds} 輪\n\n`;
+  t += '🏆 排行榜\n';
+  lastReport.leaderboard.forEach((p, i) => {
+    t += `${i===0?'👑':(i+1)+'.'} ${p.avatar} ${p.nickname} - ${p.score} 分\n`;
+  });
+  if (lastReport.awards.length) {
+    t += '\n✨ 獎項\n';
+    lastReport.awards.forEach(a => { t += `${a.icon} ${a.title}：${a.name}\n`; });
+  }
+  t += '\n一起來玩 👉 ' + location.origin;
+  return t;
+}
+
+function copyReportText() {
+  const text = buildReportText();
+  navigator.clipboard.writeText(text)
+    .then(() => showToast('戰報已複製！貼到 IG / LINE 吧 🔗'))
+    .catch(() => showToast('複製失敗 😢'));
+}
+
+function downloadReportImage() {
+  if (!lastReport) return;
+  const W = 720, pad = 48;
+  // pre-calc height
+  const lbH = lastReport.leaderboard.length * 54;
+  const awH = lastReport.awards.length * 64;
+  const H = 360 + lbH + awH;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+
+  // background
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, '#FFF1F7'); grad.addColorStop(1, '#EAF6FF');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+  let y = 70;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#9B72CF';
+  ctx.font = '900 44px Nunito, sans-serif';
+  ctx.fillText('🎲 友情報告', W/2, y);
+  y += 40;
+  ctx.fillStyle = '#888';
+  ctx.font = '700 22px Nunito, sans-serif';
+  ctx.fillText(`房間 ${lastReport.roomCode} ·  共 ${lastReport.totalRounds} 輪`, W/2, y);
+
+  // leaderboard
+  y += 56;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#3D3D3D';
+  ctx.font = '800 28px Nunito, sans-serif';
+  ctx.fillText('🏆 排行榜', pad, y);
+  y += 16;
+  lastReport.leaderboard.forEach((p, i) => {
+    y += 50;
+    ctx.fillStyle = i === 0 ? '#FFE9A8' : '#FFFFFF';
+    roundRect(ctx, pad, y - 34, W - pad*2, 44, 14); ctx.fill();
+    ctx.fillStyle = '#9B72CF';
+    ctx.font = '900 24px Nunito, sans-serif';
+    ctx.fillText(i === 0 ? '👑' : String(i+1), pad + 16, y - 4);
+    ctx.fillStyle = '#3D3D3D';
+    ctx.font = '700 26px Nunito, sans-serif';
+    ctx.fillText(`${p.avatar} ${p.nickname}`, pad + 64, y - 3);
+    ctx.fillStyle = '#06D6A0';
+    ctx.font = '900 26px Nunito, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`${p.score} 分`, W - pad - 16, y - 3);
+    ctx.textAlign = 'left';
+  });
+
+  // awards
+  if (lastReport.awards.length) {
+    y += 56;
+    ctx.fillStyle = '#3D3D3D';
+    ctx.font = '800 28px Nunito, sans-serif';
+    ctx.fillText('✨ 獎項', pad, y);
+    lastReport.awards.forEach(a => {
+      y += 60;
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, pad, y - 40, W - pad*2, 52, 14); ctx.fill();
+      ctx.font = '700 30px Nunito, sans-serif';
+      ctx.fillText(a.icon, pad + 14, y - 4);
+      ctx.fillStyle = '#9B72CF';
+      ctx.font = '800 20px Nunito, sans-serif';
+      ctx.fillText(a.title, pad + 60, y - 16);
+      ctx.fillStyle = '#3D3D3D';
+      ctx.font = '700 22px Nunito, sans-serif';
+      ctx.fillText(`${a.avatar||''} ${a.name}`, pad + 60, y + 6);
+    });
+  }
+
+  y += 60;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#888';
+  ctx.font = '700 20px Nunito, sans-serif';
+  ctx.fillText('真心話大冒險 ·  跟朋友一起說出秘密', W/2, H - 28);
+
+  const url = c.toDataURL('image/png');
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `友情報告_${lastReport.roomCode}.png`;
+  a.click();
+  showToast('分享圖已下載 📸');
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+socket.on('returnedToLobby', (room) => {
+  myRoom = room;
+  spinnerAngle = 0;
+  document.getElementById('hist-fab').classList.remove('visible');
+  renderLobby(room.code, room);
+  showScreen('lobby');
+  showToast('已重置，準備再玩一局！');
+});
+
+socket.on('autoReveal', ({ type, question }) => {
+  const cp = getCurrentPlayer(myRoom);
+  if (!cp) return;
+  showGameView('auto-reveal');
+
+  document.getElementById('ar-av').textContent   = cp.avatar;
+  document.getElementById('ar-name').textContent = cp.nickname;
+
+  // Build back of card
+  const back = document.getElementById('flip-back');
+  const typeClass = type;
+  back.className = 'flip-back question-card ' + typeClass;
+  back.innerHTML = `
+    <div class="type-label">${type === 'truth' ? '💬 真心話' : '🔥 大冒險'}</div>
+    <div class="q-text">${esc(question)}</div>
+  `;
+
+  // Reset flip
+  const inner = document.getElementById('flip-inner');
+  inner.classList.remove('flipped');
+
+  // Flip after short delay
+  setTimeout(() => inner.classList.add('flipped'), 600);
+});
+
+socket.on('questionReady', ({ type, question }) => {
+  const cp = getCurrentPlayer(myRoom);
+  if (!cp) return;
+  const isMe = cp.id === myId;
+  showGameView('answer');
+
+  document.getElementById('ans-av').textContent   = cp.avatar;
+  document.getElementById('ans-name').textContent = cp.nickname;
+
+  setCardType(document.getElementById('ans-q-card'), type);
+  const tl = document.getElementById('ans-type-label');
+  tl.className = 'type-label';
+  renderTypeLabel(tl, type);
+  document.getElementById('ans-q-text').textContent = question;
+
+  // Reset textarea
+  const ta = document.getElementById('ans-textarea');
+  ta.value = '';
+  ta.disabled = false;
+
+  if (isMe) {
+    // Reset to text mode each round
+    setAnswerMode('text');
+    document.getElementById('ans-input-section').style.display = 'block';
+    document.getElementById('ans-wait-section').style.display = 'none';
+  } else {
+    document.getElementById('ans-input-section').style.display = 'none';
+    document.getElementById('ans-wait-section').style.display = 'block';
+    document.getElementById('ans-wait-name').textContent = cp.nickname;
+  }
+});
+
+function enterVotingScreen({ answer, question, type, player, audioData, mimeType }) {
+  const cp = getCurrentPlayer(myRoom);
+  const isMe = myId === (cp ? cp.id : null);
+  showGameView('voting');
+
+  document.getElementById('vote-av').textContent   = player.avatar;
+  document.getElementById('vote-name').textContent = player.nickname;
+
+  setCardType(document.getElementById('vote-q-card'), type);
+  const vtl = document.getElementById('vote-type-label');
+  vtl.className = 'type-label';
+  renderTypeLabel(vtl, type);
+  document.getElementById('vote-q-text').textContent = question;
+  renderAnswerBox('vote-answer-box', answer, audioData, mimeType);
+
+  renderVoterGrid(myRoom.players, player.id, {});
+
+  const vbB = document.getElementById('vbtn-believe');
+  const vbD = document.getElementById('vbtn-doubt');
+  vbB.disabled = false; vbD.disabled = false;
+  vbB.classList.remove('selected-vote');
+  vbD.classList.remove('selected-vote');
+
+  document.getElementById('vote-action').style.display  = isMe ? 'none' : 'block';
+  document.getElementById('vote-waiting').style.display = isMe ? 'block' : 'none';
+}
+
+socket.on('answerSubmitted', ({ answer, question, type, player }) => {
+  enterVotingScreen({ answer, question, type, player, audioData: null });
+});
+
+socket.on('voiceAnswerSubmitted', ({ audioData, question, type, player, answer, mimeType }) => {
+  enterVotingScreen({ answer, question, type, player, audioData, mimeType });
+});
+
+socket.on('voteUpdated', ({ votes, voterId }) => {
+  updateVoterGrid(voterId);
+});
+
+socket.on('votingComplete', ({ believeCount, doubtCount, votes, players, history, leaderboard }) => {
+  const cp = getCurrentPlayer(myRoom);
+  if (!cp) return;
+  const total = believeCount + doubtCount;
+
+  showGameView('results');
+
+  document.getElementById('res-av').textContent   = cp.avatar;
+  document.getElementById('res-name').textContent = cp.nickname;
+
+  const lastEntry = history[history.length - 1];
+  setCardType(document.getElementById('res-q-card'), lastEntry.type);
+  const rtl = document.getElementById('res-type-label');
+  rtl.className = 'type-label';
+  renderTypeLabel(rtl, lastEntry.type);
+  document.getElementById('res-q-text').textContent = lastEntry.question;
+  // audioData is passed via voiceAnswerSubmitted event; result page reuses vote screen's audio element if present
+  const voteAudioEl = document.querySelector('#vote-answer-box audio');
+  if (voteAudioEl) {
+    document.getElementById('res-answer-box').innerHTML = `
+      <div class="voice-listen-card">
+        <span class="listen-icon">🔊</span>
+        <span class="listen-label">語音回答</span>
+        <audio controls src="${voteAudioEl.src}"></audio>
+      </div>`;
+  } else {
+    document.getElementById('res-answer-box').innerHTML = `<div class="answer-box">${esc(lastEntry.answer)}</div>`;
+  }
+
+  document.getElementById('believe-count').textContent = believeCount;
+  document.getElementById('doubt-count').textContent   = doubtCount;
+
+  // Animate bar
+  setTimeout(() => {
+    const pct = total > 0 ? (believeCount / total * 100) : 0;
+    document.getElementById('believe-bar').style.width = pct + '%';
+  }, 200);
+
+  // Verdict
+  const verdict = document.getElementById('verdict-text');
+  if (believeCount > doubtCount) {
+    verdict.textContent = '大家相信你！😊';
+    verdict.style.color = 'var(--green)';
+  } else if (doubtCount > believeCount) {
+    verdict.textContent = '大家不太信你哦 😅';
+    verdict.style.color = 'var(--coral)';
+  } else {
+    verdict.textContent = '平分秋色！🤝';
+    verdict.style.color = 'var(--yellow)';
+  }
+
+  // Vote details
+  const detGrid = document.getElementById('vote-detail-grid');
+  detGrid.innerHTML = '';
+  players.forEach(p => {
+    if (!votes[p.id]) return;
+    const chip = document.createElement('div');
+    const v = votes[p.id];
+    chip.className = 'vote-detail-chip ' + v;
+    chip.innerHTML = `${p.avatar} ${esc(p.nickname)} 投了「${v === 'believe' ? '真心 ✅' : '存疑 🤔'}」`;
+    detGrid.appendChild(chip);
+  });
+
+  // Impression tags
+  renderTagSection(cp, players);
+
+  // Leaderboard
+  if (leaderboard) renderLeaderboard('leaderboard-mini-classic', leaderboard);
+
+  renderHistory(history);
+
+  renderHostControls('results-host-controls', myRoom.hostId === myId);
+});
+
+// ── Impression tag section on results ──
+const TAG_OPTIONS_CLIENT = [
+  { emoji: '🥺', label: '真誠' }, { emoji: '🤡', label: '搞笑' },
+  { emoji: '🧠', label: '理性' }, { emoji: '🔥', label: '大膽' },
+  { emoji: '🌚', label: '神秘' }, { emoji: '💖', label: '溫暖' },
+  { emoji: '😈', label: '腹黑' }, { emoji: '🦄', label: '特別' },
+];
+let myTaggedThisRound = false;
+function renderTagSection(target, players) {
+  myTaggedThisRound = false;
+  document.getElementById('tag-target-name').textContent = target.nickname;
+  document.getElementById('tag-result').style.display = 'none';
+  document.getElementById('tag-tally').innerHTML = '';
+  const wrap = document.getElementById('tag-options-wrap');
+  const isMe = target.id === myId;
+
+  if (isMe) {
+    wrap.innerHTML = `<p style="font-size:0.85rem;color:var(--text-light);font-weight:600;">大家正在給你貼標籤⋯ 👀</p>`;
+    return;
+  }
+  wrap.innerHTML = TAG_OPTIONS_CLIENT.map(t =>
+    `<button class="tag-chip" id="tagbtn-${t.emoji}" onclick="onTagPick('${target.id}','${t.emoji}')">${t.emoji} ${t.label}</button>`).join('');
+}
+function onTagPick(targetId, emoji) {
+  if (myTaggedThisRound) return;
+  myTaggedThisRound = true;
+  submitTag(targetId, emoji);
+  document.querySelectorAll('#tag-options-wrap .tag-chip').forEach(b => b.disabled = true);
+  const btn = document.getElementById('tagbtn-' + emoji);
+  if (btn) btn.classList.add('picked');
+  showToast('已貼上標籤 🏷️');
+}
+socket.on('tagUpdated', ({ targetId, impressions }) => {
+  // Only show tally if currently viewing this target's results
+  const tally = document.getElementById('tag-tally');
+  const res = document.getElementById('tag-result');
+  res.style.display = 'block';
+  tally.innerHTML = Object.entries(impressions).sort((a,b)=>b[1]-a[1]).map(([emoji, count]) => {
+    const t = TAG_OPTIONS_CLIENT.find(o => o.emoji === emoji);
+    return `<span class="tag-tally-chip">${emoji} ${t?t.label:''} ×${count}</span>`;
+  }).join('');
+});
+
+socket.on('nextRound', (room) => {
+  myRoom = room;
+  spinnerAngle = 0;
+  isSpinning = false;
+  // Clean up any leftover audio object URLs
+  if (currentAudioUrl) { URL.revokeObjectURL(currentAudioUrl); currentAudioUrl = null; }
+  showGameView('spinner');
+  drawWheel(room.players, spinnerAngle);
+
+  const isH = room.hostId === myId;
+  document.getElementById('spin-center-btn').disabled = false;
+  document.getElementById('spin-center-btn').style.display = isH ? 'flex' : 'none';
+  document.getElementById('spin-status').textContent = isH ? '點「轉！」開始' : '等待房主轉動轉盤';
+});
+
+function updateHostControls(isH) {
+  // Update any host-specific UI if needed during game
+  myRoom.hostId = isH ? myId : myRoom.hostId;
+}
+
+// Initial draw when game starts (safety)
+document.addEventListener('DOMContentLoaded', () => {
+  const canvas = document.getElementById('spinner-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+});
+</script>
+</body>
+</html>
